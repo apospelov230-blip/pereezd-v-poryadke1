@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf3e9">
+  <meta name="description" content="Грузчики, грузовой транспорт и переезд под ключ. Выберите услугу и узнайте стоимость.">
+  <title>Переезд в порядке — переезжайте спокойно</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #edf3e9;
+      --surface: #e5eee0;
+      --surface-strong: #dce8d5;
+      --line: #c9d9c2;
+      --ink: #294633;
+      --muted: #526a55;
+      --accent: #66825c;
+      --accent-light: #b9d1aa;
+      --dark: #3f6046;
+      --radius: 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--page); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    a, button, input, select { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .wrap { width: min(1220px, calc(100% - 52px)); margin-inline: auto; }
+    .topbar { height: 72px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 750; letter-spacing: -.4px; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: var(--accent-light); }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .nav { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: 13px; }
+    .nav a:hover { color: var(--ink); }
+    .pill, .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 999px; padding: 12px 16px; color: var(--page); background: var(--dark); font-size: 13px; font-weight: 700; cursor: pointer; transition: transform .18s, background .18s; }
+    .pill:hover, .button:hover { transform: translateY(-2px); background: var(--ink); }
+    .hero { display: grid; grid-template-columns: .86fr 1.14fr; grid-template-rows: minmax(338px, auto) auto; align-items: center; column-gap: 26px; padding-top: 18px; padding-bottom: 20px; }
+    .hero-copy { z-index: 1; padding: 18px 0 12px; }
+    .eyebrow, .section-kicker { color: var(--muted); font-size: 11px; font-weight: 760; letter-spacing: .1em; text-transform: uppercase; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    h1 { margin: 20px 0 16px; font-size: clamp(52px, 6.2vw, 79px); line-height: .91; font-weight: 700; letter-spacing: -5px; }
+    h1 span { color: var(--accent); }
+    .hero-copy p { max-width: 430px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 22px; }
+    .button-light { color: var(--ink); background: var(--surface-strong); }
+    .button-light:hover { background: var(--accent-light); }
+    .hero-visual { position: relative; align-self: center; min-width: 0; }
+    .hero-art { width: 100%; min-width: 0; }
+    .hero-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .motion-toggle { position: absolute; right: 0; bottom: 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--page); font-size: 11px; cursor: pointer; }
+    .motion-toggle:hover { border-color: var(--accent); }
+    .motion-paused .hero-art * { animation-play-state: paused !important; }
+    .truck { animation: arrival .8s cubic-bezier(.2,.75,.2,1) both; }
+    .wheel { transform-box: fill-box; transform-origin: center; animation: wheel-spin 3s linear infinite; }
+    .back-door { transform-box: view-box; transform-origin: 220px 292px; animation: doors 7s ease-in-out infinite; }
+    .parcel-one { animation: toss-one 7s ease-in-out infinite; }
+    .parcel-two { animation: toss-two 7s ease-in-out infinite; }
+    .letter-one { animation: toss-letter-one 7s ease-in-out infinite; }
+    .letter-two { animation: toss-letter-two 7s ease-in-out infinite; }
+    .road-motion { animation: road 1.3s linear infinite; }
+    @keyframes arrival { from { transform: translateX(70px); opacity: .5; } to { transform: translateX(0); opacity: 1; } }
+    @keyframes wheel-spin { to { transform: rotate(360deg); } }
+    @keyframes road { to { stroke-dashoffset: -38; } }
+    @keyframes doors { 0%, 13%, 76%, 100% { transform: rotate(0); } 23%, 65% { transform: rotate(-50deg); } }
+    @keyframes toss-one { 0%, 23%, 77%, 100% { transform: translate(0,0) rotate(0); opacity: 0; } 28% { opacity: 1; } 47%, 62% { transform: translate(-78px,-90px) rotate(-22deg); opacity: 1; } 72% { opacity: 0; } }
+    @keyframes toss-two { 0%, 26%, 77%, 100% { transform: translate(0,0) rotate(0); opacity: 0; } 31% { opacity: 1; } 50%, 64% { transform: translate(-112px,42px) rotate(20deg); opacity: 1; } 73% { opacity: 0; } }
+    @keyframes toss-letter-one { 0%, 25%, 77%, 100% { transform: translate(0,0) rotate(0); opacity: 0; } 30% { opacity: 1; } 49%, 64% { transform: translate(-148px,-40px) rotate(-16deg); opacity: 1; } 73% { opacity: 0; } }
+    @keyframes toss-letter-two { 0%, 28%, 77%, 100% { transform: translate(0,0) rotate(0); opacity: 0; } 33% { opacity: 1; } 51%, 65% { transform: translate(-62px,95px) rotate(24deg); opacity: 1; } 74% { opacity: 0; } }
+    .service-picker { grid-column: 1 / -1; align-self: end; }
+    .picker-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+    .picker-heading h2 { margin: 5px 0 0; font-size: clamp(20px, 2.5vw, 26px); line-height: 1.05; letter-spacing: -.8px; }
+    .picker-heading p { margin: 0 0 2px; color: var(--muted); font-size: 11px; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .service-card { position: relative; display: grid; min-height: 77px; grid-template-columns: 36px 1fr 17px; align-items: center; gap: 11px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 15px; color: var(--ink); background: var(--surface); text-align: left; cursor: pointer; transition: transform .18s, background .18s, border-color .18s; }
+    .service-card:hover, .service-card[aria-pressed="true"] { transform: translateY(-2px); border-color: var(--accent); background: var(--surface-strong); }
+    .service-icon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; background: var(--accent-light); color: var(--ink); }
+    .service-icon svg { width: 20px; height: 20px; }
+    .service-title { font-size: 13px; font-weight: 700; line-height: 1.2; }
+    .service-caption { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; font-weight: 500; line-height: 1.2; }
+    .service-arrow { color: var(--muted); font-size: 17px; }
+    .van-note { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 9px; padding: 11px 14px; border: 1px dashed var(--line); border-radius: 13px; color: var(--muted); font-size: 11px; }
+    .van-note strong { color: var(--ink); font-weight: 700; }
+    .van-note a { color: var(--ink); font-weight: 700; white-space: nowrap; }
+    [hidden] { display: none !important; }
+    .details { margin: 0 auto 12px; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .details:not([hidden]) { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 22px; animation: reveal .28s ease both; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .details h2 { margin: 7px 0 8px; font-size: clamp(23px, 3vw, 32px); letter-spacing: -1.2px; }
+    .details p { max-width: 650px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .details .button { white-space: nowrap; }
+    .request { padding: 56px 0 66px; }
+    .request-inner { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 40px; padding: 30px; border-radius: 21px; background: var(--surface-strong); }
+    .request h2 { margin: 8px 0 10px; font-size: clamp(26px, 3.7vw, 40px); line-height: 1; letter-spacing: -1.8px; }
+    .request-copy p { max-width: 335px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .contact-section { grid-column: 1 / -1; padding-top: 22px; border-top: 1px solid var(--line); }
+    .contact-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .contact-heading h3 { margin: 0; font-size: clamp(18px, 2.5vw, 22px); letter-spacing: -.45px; }
+    .contact-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+    .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .contact-link { display: flex; min-width: 0; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 15px; color: var(--ink); background: var(--page); transition: transform .18s, border-color .18s, background .18s; }
+    .contact-link:hover { transform: translateY(-2px); border-color: var(--accent); background: #f4f7ef; }
+    .contact-person { display: grid; min-width: 0; gap: 4px; }
+    .contact-name { color: var(--muted); font-size: 12px; font-weight: 650; }
+    .contact-phone { font-size: clamp(17px, 2.3vw, 22px); font-weight: 760; letter-spacing: -.35px; white-space: nowrap; }
+    .contact-action { flex-shrink: 0; padding: 7px 10px; border-radius: 999px; color: var(--dark); background: var(--surface-strong); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: grid; align-content: start; gap: 6px; }
+    .field-wide { grid-column: 1 / -1; }
+    label { color: var(--muted); font-size: 11px; font-weight: 700; }
+    input, select { width: 100%; min-width: 0; height: 43px; padding: 0 12px; border: 1px solid var(--line); border-radius: 11px; color: var(--ink); background: var(--page); font-size: 13px; }
+    .form-bottom { display: flex; align-items: center; gap: 12px; margin-top: 13px; }
+    .form-hint { color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .request-preview { display: grid; gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .request-preview h3 { margin: 0; font-size: 15px; }
+    .request-preview p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .request-message { width: 100%; min-height: 150px; padding: 12px; border: 1px solid var(--line); border-radius: 11px; color: var(--ink); background: var(--page); font: inherit; font-size: 13px; line-height: 1.6; resize: vertical; }
+    .preview-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .form-status { min-height: 1.5em; margin: 10px 0 0; color: var(--ink); font-size: 12px; line-height: 1.5; }
+    .form-status:empty { display: none; }
+    .field-hint { color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .field-error { margin: 0; color: #973b2f; font-size: 12px; line-height: 1.5; }
+    input[aria-invalid="true"] { border-color: #973b2f; }
+    footer { border-top: 1px solid var(--line); }
+    .footer-row { display: flex; justify-content: space-between; gap: 18px; padding: 19px 0 24px; color: var(--muted); font-size: 11px; }
+    .footer-row a:last-child { color: var(--ink); font-weight: 650; }
+    .small-arrow { width: 15px; height: 15px; }
+    @media (max-width: 820px) {
+      .wrap { width: min(100% - 36px, 700px); }
+      .nav { gap: 14px; }
+      .nav a:not(.pill) { display: none; }
+      .hero { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(290px, auto) auto; column-gap: 12px; padding-top: 8px; }
+      h1 { font-size: clamp(47px, 8vw, 66px); letter-spacing: -3.8px; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .service-card { min-height: 70px; }
+      .details:not([hidden]) { grid-template-columns: 1fr; gap: 16px; }
+      .details .button { justify-self: start; }
+      .request-inner { grid-template-columns: 1fr; gap: 21px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 28px); }
+      .topbar { height: 62px; }
+      .brand { font-size: 14px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .pill { padding: 10px 12px; font-size: 11px; }
+      .hero { grid-template-columns: 1fr; grid-template-rows: auto auto auto; gap: 1px; padding-top: 25px; }
+      .hero-copy { padding: 0; }
+      h1 { margin: 15px 0 11px; font-size: clamp(47px, 14vw, 64px); letter-spacing: -3.3px; }
+      .hero-copy p { max-width: 390px; font-size: 13px; }
+      .hero-actions { margin-top: 14px; }
+      .hero-art { width: 100%; margin: -3px 0 -4px; }
+      .picker-heading { align-items: flex-start; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+      .picker-heading h2 { font-size: 22px; }
+      .service-grid { gap: 7px; }
+      .service-card { min-height: 84px; grid-template-columns: 28px 1fr 10px; gap: 7px; padding: 9px; border-radius: 12px; }
+      .service-card > span:nth-child(2) { min-width: 0; }
+      .service-icon { width: 28px; height: 28px; border-radius: 9px; }
+      .service-icon svg { width: 18px; height: 18px; }
+      .service-title { font-size: 12px; }
+      .service-caption { font-size: 11px; line-height: 1.35; }
+      .service-arrow { font-size: 14px; }
+      .van-note { align-items: flex-start; flex-direction: column; gap: 5px; margin-top: 7px; }
+      .details { padding: 18px; }
+      .request { padding: 37px 0 44px; }
+      .request-inner { gap: 18px; padding: 20px 16px; }
+      .contact-section { padding-top: 18px; }
+      .contact-heading { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 8px; }
+      .contact-link { padding: 14px; }
+      .contact-phone { font-size: clamp(18px, 5vw, 21px); }
+      .form-grid { grid-template-columns: 1fr; }
+      .field-wide { grid-column: auto; }
+      .form-bottom { align-items: flex-start; flex-direction: column; }
+      .footer-row { flex-wrap: wrap; }
+      input, select, .request-message { font-size: 16px; }
+    }
+    @media (max-width: 359px) {
+      .topbar { gap: 8px; }
+      .topbar .brand { gap: 7px; font-size: 12px; }
+      .topbar .pill { padding: 10px; font-size: 10px; white-space: nowrap; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 72px; grid-template-columns: 31px 1fr 14px; padding: 12px; }
+      .service-title { font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="Переезд в порядке — на главную">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" fill="currentColor"/><circle cx="18" cy="18" r="2" fill="currentColor"/></svg></span>
+      <span>Переезд в порядке</span>
+    </a>
+    <nav class="nav" aria-label="Навигация"><a href="#services">Услуги</a><a href="#request">Расчёт</a><a class="pill" href="#services">Выбрать переезд <span aria-hidden="true">↗</span></a></nav>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow">Переезд без лишней суеты</div>
+        <h1 id="hero-title">Переезд<br><span>в порядке.</span></h1>
+        <p>Выберите, что нужно именно вам. Грузчики, машина или переезд целиком — всё по делу.</p>
+        <div class="hero-actions"><a class="button" href="#services">Выбрать услугу <span aria-hidden="true">↓</span></a><a class="button button-light" href="#request">Узнать стоимость</a></div>
+      </div>
+
+      <div class="hero-visual">
+      <div class="hero-art" role="img" aria-label="Зелёный грузовик на колёсах открывает задние двери, из кузова вылетают посылки и письма">
+        <svg viewBox="0 0 980 540" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cargo" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#b9d1aa"/><stop offset="1" stop-color="#8eac82"/></linearGradient>
+            <linearGradient id="cab" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#789873"/><stop offset="1" stop-color="#496a50"/></linearGradient>
+          </defs>
+          <ellipse cx="507" cy="443" rx="349" ry="20" fill="#587855" opacity=".14"/>
+          <path d="M32 447H924" stroke="#c9d9c2" stroke-width="2"/>
+          <path class="road-motion" d="M66 463H916" stroke="#a9c39e" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 12"/>
+          <g class="truck">
+            <path d="M171 158Q171 140 190 140H621Q642 140 642 161V397H171V158Z" fill="url(#cargo)" stroke="#496a50" stroke-width="3"/>
+            <path d="M195 174H616V383H195Z" fill="#dce8d5" stroke="#73916c" stroke-width="2"/>
+            <path d="M210 190H601V367H210Z" fill="#e8f0e4"/>
+            <path d="M232 205H572M233 350H573" stroke="#b4c9aa" stroke-width="2" stroke-dasharray="5 7"/>
+            <g class="parcel-one"><rect x="321" y="278" width="60" height="54" rx="5" fill="#91ad84"/><path d="M321 295h60M351 278v54" stroke="#dce8d5" stroke-width="3"/><path d="m351 279 13 7-13 7-13-7 13-7Z" fill="#aec89f"/></g>
+            <g class="parcel-two"><rect x="405" y="300" width="64" height="55" rx="5" fill="#b1caa5"/><path d="M405 316h64M437 300v55" stroke="#e8f0e4" stroke-width="3"/></g>
+            <path d="M642 220H735L823 286V397H642V220Z" fill="url(#cab)" stroke="#496a50" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M662 237H726L778 281H662V237Z" fill="#dce8d5" stroke="#668361" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M735 238 811 292H787L735 253Z" fill="#b6cdae"/>
+            <path d="M798 302h25v29h-25z" rx="7" fill="#cadcc1"/>
+            <path d="M643 347H813V385H643Z" fill="#54734e"/>
+            <path d="M660 347V281" stroke="#adc7a1" stroke-width="3"/>
+            <path d="M645 292h7v27h-7z" rx="2" fill="#dce8d5"/>
+            <path d="M179 397H826" stroke="#35553d" stroke-width="7" stroke-linecap="round"/>
+            <path d="M194 174H616" stroke="#eaf2e5" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+            <g class="back-door"><path d="M185 159Q185 149 196 149H224V394H185V159Z" fill="#698963" stroke="#496a50" stroke-width="3"/><path d="M193 174v196M202 177h14M202 365h14" stroke="#b9d1aa" stroke-width="3"/><rect x="215" y="255" width="5" height="30" rx="2" fill="#dce8d5"/></g>
+            <g transform="translate(306 404)"><g class="wheel"><circle r="48" fill="#35553d"/><circle r="35" fill="#688662" stroke="#b9d1aa" stroke-width="4"/><circle r="22" fill="#dce8d5"/><circle r="9" fill="#54734e"/><path d="M0-15V-27M15 0h12M0 15v12M-15 0h-12M11-11l9-9M11 11l9 9M-11 11l-9 9M-11-11l-9-9" stroke="#72916b" stroke-width="3" stroke-linecap="round"/></g></g>
+            <g transform="translate(744 404)"><g class="wheel"><circle r="48" fill="#35553d"/><circle r="35" fill="#688662" stroke="#b9d1aa" stroke-width="4"/><circle r="22" fill="#dce8d5"/><circle r="9" fill="#54734e"/><path d="M0-15V-27M15 0h12M0 15v12M-15 0h-12M11-11l9-9M11 11l9 9M-11 11l-9 9M-11-11l-9-9" stroke="#72916b" stroke-width="3" stroke-linecap="round"/></g></g>
+            <path d="M491 191h88v5h-88z" rx="3" fill="#dce8d5"/>
+            <text x="535" y="241" text-anchor="middle" fill="#496a50" font-size="16" font-family="sans-serif" font-weight="700" letter-spacing="1.7">В ПОРЯДКЕ</text>
+          </g>
+          <g class="letter-one"><rect x="146" y="222" width="45" height="32" rx="3" fill="#dce8d5" transform="rotate(-11 146 222)"/><path d="m150 225 18 14 19-19" fill="none" stroke="#819f76" stroke-width="2"/></g>
+          <g class="letter-two"><rect x="160" y="324" width="48" height="33" rx="3" fill="#c4d7ba" transform="rotate(9 160 324)"/><path d="m164 329 18 13 21-15" fill="none" stroke="#789873" stroke-width="2"/></g>
+          <path d="M90 188c19-16 40-18 58-9M70 335c22 5 41 2 59-10" fill="none" stroke="#8eac82" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 8"/>
+          <circle cx="105" cy="254" r="4" fill="#819f76"/><circle cx="130" cy="302" r="3" fill="#a9c39e"/><circle cx="151" cy="180" r="3" fill="#688662"/>
+        </svg>
+      </div>
+      <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Приостановить анимацию грузовика">Пауза анимации</button>
+      </div>
+
+      <div class="service-picker" id="services">
+        <div class="picker-heading"><div><div class="section-kicker">Выберите свой переезд</div><h2>Что нужно сделать?</h2></div><p>Нажмите на услугу — откроем подробности и расчёт</p></div>
+        <div class="service-grid">
+          <button class="service-card" type="button" data-service="Грузчики без машины" data-description="Грузчики приедут к назначенному времени, поднимут или спустят вещи, перенесут их по адресу и аккуратно разместят в помещении. Грузовой автомобиль заказывать не нужно.">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20h16M7 20v-5l5-3 5 3v5M9 9l3-5 3 5M6 11l6-2 6 2M12 12v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="service-title">Только грузчики</span><span class="service-caption">Без грузовой машины</span></span><span class="service-arrow">↗</span>
+          </button>
+          <button class="service-card" type="button" data-service="Только грузовой транспорт" data-description="Подберём грузовую машину под объём вещей и маршрут. Можно заказать только транспорт, без бригады грузчиков.">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 6h12v12H3zM15 10h4l3 3v5h-7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="7" cy="19" r="2" fill="currentColor"/><circle cx="18" cy="19" r="2" fill="currentColor"/></svg></span><span><span class="service-title">Грузовая машина</span><span class="service-caption">Только транспорт</span></span><span class="service-arrow">↗</span>
+          </button>
+          <button class="service-card" type="button" data-service="Транспорт и грузчики" data-description="Согласуем машину и число грузчиков. Команда поможет загрузить вещи, перевезёт их и разгрузит на новом месте.">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 7h11v11H3zM14 10h4l3 3v5h-7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="7" cy="19" r="2" fill="currentColor"/><circle cx="18" cy="19" r="2" fill="currentColor"/><path d="M7 4v3M10 4v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span><span class="service-title">Машина + грузчики</span><span class="service-caption">Погрузка, дорога, выгрузка</span></span><span class="service-arrow">↗</span>
+          </button>
+          <button class="service-card" type="button" data-service="Переезд под ключ" data-description="Соберём переезд целиком: упаковка вещей, подготовка мебели, погрузка, перевозка и разгрузка. Состав и стоимость согласуем заранее.">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 11.5 12 5l8 6.5V20h-6v-5h-4v5H4z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 11 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="service-title">Переезд под ключ</span><span class="service-caption">Организуем всё целиком</span></span><span class="service-arrow">↗</span>
+          </button>
+          <button class="service-card" type="button" data-service="Погрузка и разгрузка" data-description="Поможем погрузить вещи в автомобиль или разгрузить их по прибытии. Укажите адрес, этаж и примерный объём — подберём состав бригады.">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v13M7 11l5 5 5-5M4 20h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><span class="service-title">Погрузка / разгрузка</span><span class="service-caption">Помощь с вещами</span></span><span class="service-arrow">↗</span>
+          </button>
+          <button class="service-card" type="button" data-service="Разборка, сборка и упаковка мебели" data-description="Разберём и соберём мебель, упакуем вещи и защитим мебель стрейч-плёнкой. Можно добавить к перевозке или обсудить отдельно.">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10h16v10H4zM6 10V6h12v4M8 20v2M16 20v2M8 14h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="m3 5 2-2 2 2M17 5l2-2 2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="service-title">Мебель и упаковка</span><span class="service-caption">Разборка, сборка, плёнка</span></span><span class="service-arrow">↗</span>
+          </button>
+        </div>
+        <div class="van-note"><span><strong>Перевозка на лёгком автомобиле</strong> — пока уточняем, доступен ли этот формат.</span><a href="#request" data-van-question>Спросить об услуге ↗</a></div>
+      </div>
+    </section>
+
+    <section class="wrap details" id="service-details" aria-labelledby="details-title" hidden>
+      <div><div class="section-kicker">Вы выбрали услугу</div><h2 id="details-title" tabindex="-1">Услуга</h2><p id="details-description"></p></div>
+      <a class="button" href="#request">Перейти к расчёту <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="request" id="request">
+      <div class="wrap request-inner">
+        <div class="request-copy"><div class="section-kicker">Стоимость зависит от задачи</div><h2>Соберём ваш заказ.</h2><p>Укажите номер и пару деталей — подготовим текст заявки. Если удобнее, позвоните по контактам ниже.</p></div>
+        <form id="request-form">
+          <div class="form-grid">
+            <div class="field"><label for="service">Услуга</label><select id="service" name="service" required><option value="">Выберите услугу</option><option>Грузчики без машины</option><option>Только грузовой транспорт</option><option>Транспорт и грузчики</option><option>Переезд под ключ</option><option>Погрузка и разгрузка</option><option>Разборка, сборка и упаковка мебели</option><option value="Перевозка на лёгком автомобиле">Лёгкий автомобиль — уточнить доступность</option></select></div>
+            <div class="field"><label for="phone">Номер телефона</label><input id="phone" name="phone" type="tel" placeholder="+7 900 000-00-00" autocomplete="tel" inputmode="tel" maxlength="40" aria-describedby="phone-hint phone-error" required><span class="field-hint" id="phone-hint">Укажите код страны, например +7.</span><p class="field-error" id="phone-error" hidden></p></div>
+            <div class="field field-wide"><label for="details">Маршрут и дата <span>(необязательно)</span></label><input id="details" name="details" type="text" placeholder="Откуда, куда и когда" maxlength="1000"></div>
+          </div>
+          <div class="form-bottom"><button class="button" type="submit">Подготовить заявку <span aria-hidden="true">↗</span></button><span class="form-hint">Проверьте текст перед отправкой.</span></div>
+          <div class="request-preview" id="request-preview" hidden>
+            <h3>Текст вашей заявки</h3>
+            <label class="field-hint" for="request-message">Скопируйте сообщение и отправьте его в мессенджере.</label>
+            <textarea class="request-message" id="request-message" rows="6" readonly></textarea>
+            <div class="preview-actions"><button class="button" id="copy-request" type="button">Скопировать текст <span aria-hidden="true">↗</span></button><button class="button button-light" id="select-request" type="button">Выделить текст</button></div>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <noscript><p class="field-error">Для подготовки заявки включите JavaScript в браузере.</p></noscript>
+        </form>
+        <section class="contact-section" aria-labelledby="contact-heading">
+          <div class="contact-heading"><h3 id="contact-heading">Позвонить напрямую</h3><p>Выберите удобный контакт — откроется набор номера.</p></div>
+          <div class="contact-grid">
+            <a class="contact-link" href="tel:+79773392593" aria-label="Позвонить: Даня Андреевич, плюс 7 977 339 25 93">
+              <span class="contact-person"><span class="contact-name">Даня Андреевич</span><span class="contact-phone">+7 (977) 339-25-93</span></span>
+              <span class="contact-action" aria-hidden="true">Позвонить ↗</span>
+            </a>
+            <a class="contact-link" href="tel:+79260777097" aria-label="Позвонить: Александр Ильич, плюс 7 926 077 70 97">
+              <span class="contact-person"><span class="contact-name">Александр Ильич</span><span class="contact-phone">+7 (926) 077-70-97</span></span>
+              <span class="contact-action" aria-hidden="true">Позвонить ↗</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-row"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" fill="currentColor"/><circle cx="18" cy="18" r="2" fill="currentColor"/></svg></span><span>Переезд в порядке</span></a><span>Бережный переезд, понятный выбор.</span><a href="#top">Наверх ↑</a></div></footer>
+
+  <script>
+    const serviceCards = [...document.querySelectorAll('.service-card')];
+    const detailsPanel = document.querySelector('#service-details');
+    const detailsTitle = document.querySelector('#details-title');
+    const detailsDescription = document.querySelector('#details-description');
+    const serviceSelect = document.querySelector('#service');
+    const requestForm = document.querySelector('#request-form');
+    const phoneInput = document.querySelector('#phone');
+    const phoneError = document.querySelector('#phone-error');
+    const requestPreview = document.querySelector('#request-preview');
+    const requestMessage = document.querySelector('#request-message');
+    const formStatus = document.querySelector('#form-status');
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const motionToggle = document.querySelector('.motion-toggle');
+    const vanService = 'Перевозка на лёгком автомобиле';
+    let requestVersion = 0;
+
+    function scrollToElement(element) {
+      element.scrollIntoView({ behavior: motionPreference.matches ? 'instant' : 'smooth', block: 'center' });
+    }
+
+    function resetPreview() {
+      requestVersion += 1;
+      requestPreview.hidden = true;
+      requestMessage.value = '';
+      formStatus.textContent = '';
+    }
+
+    function selectService(value, reveal = false) {
+      serviceSelect.value = value;
+      const selectedCard = serviceCards.find((card) => card.dataset.service === value);
+      serviceCards.forEach((card) => card.setAttribute('aria-pressed', String(card === selectedCard)));
+      detailsPanel.hidden = !selectedCard && value !== vanService;
+      if (selectedCard) {
+        detailsTitle.textContent = selectedCard.dataset.service;
+        detailsDescription.textContent = selectedCard.dataset.description;
+      } else if (value === vanService) {
+        detailsTitle.textContent = 'Лёгкий автомобиль — уточнить доступность';
+        detailsDescription.textContent = 'Возможность такой перевозки нужно уточнить. Укажите маршрут и дату — добавим вопрос о доступности в текст заявки.';
+      }
+      resetPreview();
+      if (reveal && !detailsPanel.hidden) {
+        detailsTitle.focus({ preventScroll: true });
+        scrollToElement(detailsPanel);
+      }
+    }
+
+    serviceCards.forEach((card) => {
+      card.setAttribute('aria-pressed', 'false');
+      card.setAttribute('aria-controls', 'service-details');
+      card.addEventListener('click', () => selectService(card.dataset.service, true));
+    });
+    serviceSelect.addEventListener('change', () => selectService(serviceSelect.value));
+    selectService(serviceSelect.value);
+
+    document.querySelector('[data-van-question]').addEventListener('click', () => selectService(vanService));
+
+    motionToggle.addEventListener('click', () => {
+      const paused = document.body.classList.toggle('motion-paused');
+      motionToggle.setAttribute('aria-pressed', String(paused));
+      motionToggle.setAttribute('aria-label', paused ? 'Продолжить анимацию грузовика' : 'Приостановить анимацию грузовика');
+      motionToggle.textContent = paused ? 'Продолжить анимацию' : 'Пауза анимации';
+    });
+    function syncMotionPreference() {
+      motionToggle.hidden = motionPreference.matches;
+    }
+    syncMotionPreference();
+    motionPreference.addEventListener('change', syncMotionPreference);
+
+    function phoneValidationMessage() {
+      const value = phoneInput.value.trim();
+      const digits = value.replace(/\D/g, '');
+      if (!value) return 'Укажите номер телефона для связи.';
+      if (!/^\+?[\d\s().\-]+$/.test(value) || digits.length < 10 || digits.length > 15) {
+        return 'Проверьте номер: нужно от 10 до 15 цифр. Можно использовать пробелы, скобки и дефисы.';
+      }
+      return '';
+    }
+
+    function clearPhoneError() {
+      phoneInput.setCustomValidity('');
+      phoneInput.removeAttribute('aria-invalid');
+      phoneError.hidden = true;
+      phoneError.textContent = '';
+    }
+
+    function showPhoneError(message) {
+      phoneInput.setCustomValidity(message);
+      phoneInput.setAttribute('aria-invalid', 'true');
+      phoneError.textContent = message;
+      phoneError.hidden = false;
+    }
+
+    phoneInput.addEventListener('input', clearPhoneError);
+    phoneInput.addEventListener('blur', () => {
+      if (!phoneInput.value) return;
+      const message = phoneValidationMessage();
+      if (message) showPhoneError(message);
+    });
+    phoneInput.addEventListener('invalid', () => showPhoneError(phoneValidationMessage()));
+    requestForm.addEventListener('input', resetPreview);
+    requestForm.addEventListener('change', resetPreview);
+
+    requestForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const error = phoneValidationMessage();
+      if (error) {
+        showPhoneError(error);
+        phoneInput.reportValidity();
+        return;
+      }
+      clearPhoneError();
+      const data = new FormData(requestForm);
+      const details = String(data.get('details') || '').trim();
+      requestMessage.value = [
+        'Здравствуйте! Хочу узнать стоимость переезда.',
+        `Услуга: ${data.get('service')}`,
+        data.get('service') === vanService ? 'Подскажите, доступна ли перевозка на лёгком автомобиле?' : '',
+        `Телефон: ${String(data.get('phone')).trim()}`,
+        details ? `Маршрут и дата: ${details}` : ''
+      ].filter(Boolean).join('\n');
+      requestPreview.hidden = false;
+      formStatus.textContent = 'Текст заявки готов. Скопируйте его и отправьте в мессенджере.';
+      requestMessage.focus({ preventScroll: true });
+      scrollToElement(requestPreview);
+    });
+
+    document.querySelector('#copy-request').addEventListener('click', async (event) => {
+      const button = event.currentTarget;
+      const version = requestVersion;
+      const message = requestMessage.value;
+      button.disabled = true;
+      try {
+        await navigator.clipboard.writeText(message);
+        if (version === requestVersion) {
+          formStatus.textContent = 'Текст скопирован. Вставьте его в сообщение и отправьте в мессенджере.';
+        }
+      } catch {
+        if (version === requestVersion) {
+          requestMessage.focus();
+          requestMessage.select();
+          formStatus.textContent = 'Автоматическое копирование недоступно. Текст выделен — скопируйте его через меню браузера.';
+        }
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    document.querySelector('#select-request').addEventListener('click', () => {
+      requestMessage.focus();
+      requestMessage.select();
+      formStatus.textContent = 'Текст выделен. Скопируйте его через меню браузера и отправьте в мессенджере.';
+    });
+  </script>
+</body>
+</html>
